@@ -1,0 +1,1 @@
+export const MAX_MESSAGE_LENGTH = 1000 // TODO: giới hạn độ dài tin nhắn là TBD-20
