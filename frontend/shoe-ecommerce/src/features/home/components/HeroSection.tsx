@@ -1,11 +1,15 @@
+import { Link } from "react-router-dom";
+import nike1Image from "../../../assets/images/nike_1.jpg";
+import nike2Image from "../../../assets/images/nike_2.jpg";
+import nike3Image from "../../../assets/images/nike_3.jpg";
 import { siteConfig } from "../../../config/siteConfig";
 import { formatVND } from "../../../utils/format";
 import { mockProducts } from "../../product/mockData";
-import { Link } from "react-router-dom";
 
 export default function HeroSection() {
   const [featured, ...others] = mockProducts; // TODO: lấy từ API (sản phẩm nổi bật)
   const minis = others.slice(0, 2);
+  const miniImages = [nike2Image, nike3Image];
 
   return (
     <section id="hero" className="hero section">
@@ -57,7 +61,7 @@ export default function HeroSection() {
           >
             <div className="product-card featured">
               <img
-                src={featured.primaryImage}
+                src={nike1Image}
                 alt={featured.name}
                 className="img-fluid"
               />
@@ -82,7 +86,7 @@ export default function HeroSection() {
                   data-aos-delay={400 + i * 100}
                 >
                   <img
-                    src={p.primaryImage}
+                    src={miniImages[i]}
                     alt={p.name}
                     className="img-fluid"
                   />

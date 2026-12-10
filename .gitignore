@@ -1,0 +1,11 @@
+# Private Claude Code project configuration
+.claude/
+/CLAUDE.md
+
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+
+# Common generated output
+.DS_Store

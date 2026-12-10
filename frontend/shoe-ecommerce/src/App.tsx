@@ -37,7 +37,7 @@ export default function App() {
         <Route path="products/:slug" element={<ProductDetailPage />} />
         <Route path="login" element={<LoginPage />} />
 
-        {/* Các trang yêu cầu đăng nhập (BR-004, CF-1) */}
+        
         <Route element={<RequireAuth />}>
           <Route path="cart" element={<CartPage />} />
           <Route path="checkout" element={<CheckoutPage />} />
@@ -50,7 +50,7 @@ export default function App() {
         </Route>
       </Route>
 
-      {/* Khu vực Admin (nếu cần chặn quyền thì bọc thêm guard kiểm tra role ADMIN) */}
+
       <Route path="admin" element={<AdminLayout />}>
         <Route index element={<DashboardPage />} />
         <Route path="orders" element={<AdminOrdersPage />} />

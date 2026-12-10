@@ -24,9 +24,10 @@ export default function BestSellerCard({
         <button
           type="button"
           className="cart-btn"
+          disabled={product.available === false}
           onClick={() => navigate(detailUrl)}
         >
-          Chọn tùy chọn
+          {product.available === false ? "Hết hàng" : "Chọn tùy chọn"}
         </button>
       </div>
       <div className="product-info">

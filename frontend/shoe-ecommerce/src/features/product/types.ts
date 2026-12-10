@@ -38,7 +38,38 @@ export interface ProductSummary {
   hoverImage?: string;
   ratingAverage: number;
   ratingCount: number;
+  available?: boolean;
   isNew?: boolean;
+}
+
+/** Response item returned by GET /api/products. */
+export interface ProductResponse {
+  id: number;
+  name: string;
+  slug: string;
+  basePrice: number;
+  brandName: string | null;
+  primaryImageUrl: string | null;
+  available: boolean;
+}
+
+export interface PageMeta {
+  page: number;
+  size: number;
+  totalElements: number;
+  totalPages: number;
+}
+
+export interface ApiError {
+  code: string;
+  message: string;
+  details: string[];
+}
+
+export interface ApiResponse<T> {
+  data: T;
+  meta: PageMeta | null;
+  error: ApiError | null;
 }
 
 export interface ProductVariant {

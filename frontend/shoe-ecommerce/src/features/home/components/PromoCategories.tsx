@@ -1,4 +1,9 @@
 import { Link } from "react-router-dom";
+import boSuuTapGiayImage from "../../../assets/images/bo_suu_tap_giay.jpg";
+import nike4Image from "../../../assets/images/nike_4.webp";
+import nike5Image from "../../../assets/images/nike_5.jpg";
+import nike6Image from "../../../assets/images/nike_6.jpg";
+import nike7Image from "../../../assets/images/nike_7.jpg";
 
 // TODO: productCount lấy từ API
 const promoCategories = [
@@ -6,28 +11,28 @@ const promoCategories = [
     name: "Giày Nam",
     slug: "giay-nam",
     count: 242,
-    image: "product-m-5.webp",
+    image: nike4Image,
     cls: "cat-men",
   },
   {
     name: "Giày Nữ",
     slug: "giay-nu",
     count: 185,
-    image: "product-8.webp",
+    image: nike5Image,
     cls: "cat-kids",
   },
   {
     name: "Giày Chạy Bộ",
     slug: "giay-chay-bo",
     count: 127,
-    image: "product-3.webp",
+    image: nike6Image,
     cls: "cat-cosmetics",
   },
   {
     name: "Giày Bóng Đá",
     slug: "giay-bong-da",
     count: 98,
-    image: "product-12.webp",
+    image: nike7Image,
     cls: "cat-accessories",
   },
 ];
@@ -45,7 +50,7 @@ export default function PromoCategories() {
             >
               <div className="category-image">
                 <img
-                  src="/assets/img/product/product-f-2.webp"
+                  src={boSuuTapGiayImage}
                   alt="Bộ sưu tập mới"
                   className="img-fluid"
                 />
@@ -75,7 +80,7 @@ export default function PromoCategories() {
                   >
                     <div className="category-image">
                       <img
-                        src={`/assets/img/product/${c.image}`}
+                        src={c.image}
                         alt={c.name}
                         className="img-fluid"
                       />
