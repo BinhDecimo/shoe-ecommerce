@@ -21,10 +21,10 @@ export interface Size {
 }
 
 export interface CatalogOptions {
-  categories: Category[];
-  brands: Brand[];
-  colors: Color[];
-  sizes: Size[];
+  categories: ApiCategory[];
+  brands: ApiBrand[];
+  colors: ApiColor[];
+  sizes: ApiSize[];
 }
 
 export interface ProductSummary {
@@ -72,6 +72,31 @@ export interface ApiResponse<T> {
   error: ApiError | null;
 }
 
+export interface ApiCategory {
+  id: number;
+  name: string;
+  slug: string;
+  parentId: number | null;
+  children?: ApiCategory[];
+}
+
+export interface ApiBrand {
+  id: number;
+  name: string;
+}
+
+export interface ApiSize {
+  id: number;
+  name: string;
+  displayOrder: number;
+}
+
+export interface ApiColor {
+  id: number;
+  name: string;
+  hexCode: string | null;
+}
+
 export interface ProductVariant {
   id: number;
   sizeId: number;
@@ -108,8 +133,8 @@ export type SortOption = "newest" | "price_asc" | "price_desc" | "name";
 
 export interface ProductFilters {
   keyword: string;
-  categorySlug: string | null;
-  brandSlugs: string[];
+  categoryId: number | null;
+  brandId: number | null;
   colorIds: number[];
   sizeIds: number[];
   minPrice: number;

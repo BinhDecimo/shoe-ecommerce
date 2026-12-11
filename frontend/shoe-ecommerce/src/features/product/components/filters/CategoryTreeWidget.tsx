@@ -1,19 +1,20 @@
-import type { Category } from "../../types";
+import type { MouseEvent } from "react";
+import type { ApiCategory } from "../../types";
 
 interface Props {
-  categories: Category[];
-  activeSlug: string | null;
-  onSelect: (slug: string | null) => void;
+  categories: ApiCategory[];
+  activeId: number | null;
+  onSelect: (id: number | null) => void;
 }
 
 export default function CategoryTreeWidget({
   categories,
-  activeSlug,
+  activeId,
   onSelect,
 }: Props) {
-  const select = (e: React.MouseEvent, slug: string | null) => {
-    e.preventDefault();
-    onSelect(slug);
+  const select = (event: MouseEvent<HTMLAnchorElement>, id: number | null) => {
+    event.preventDefault();
+    onSelect(id);
   };
 
   return (
@@ -23,14 +24,16 @@ export default function CategoryTreeWidget({
         <li className="category-item">
           <a
             href="#"
-            className={`category-link ${activeSlug === null ? "fw-bold" : ""}`}
-            onClick={(e) => select(e, null)}
+            className={`category-link ${activeId === null ? "fw-bold" : ""}`}
+            onClick={(event) => select(event, null)}
           >
             Tất cả sản phẩm
           </a>
         </li>
+
         {categories.map((parent) => {
           const targetId = `category-sub-${parent.id}`;
+
           return (
             <li key={parent.id} className="category-item">
               <div
@@ -42,8 +45,8 @@ export default function CategoryTreeWidget({
               >
                 <a
                   href="#"
-                  className="category-link"
-                  onClick={(e) => e.preventDefault()}
+                  className={`category-link ${activeId === parent.id ? "fw-bold" : ""}`}
+                  onClick={(event) => select(event, parent.id)}
                 >
                   {parent.name}
                 </a>
@@ -52,6 +55,7 @@ export default function CategoryTreeWidget({
                   <i className="bi bi-chevron-up" />
                 </span>
               </div>
+
               <ul
                 id={targetId}
                 className="subcategory-list list-unstyled collapse ps-3 mt-2"
@@ -60,8 +64,8 @@ export default function CategoryTreeWidget({
                   <li key={child.id}>
                     <a
                       href="#"
-                      className={`subcategory-link ${activeSlug === child.slug ? "fw-bold" : ""}`}
-                      onClick={(e) => select(e, child.slug)}
+                      className={`subcategory-link ${activeId === child.id ? "fw-bold" : ""}`}
+                      onClick={(event) => select(event, child.id)}
                     >
                       {child.name}
                     </a>

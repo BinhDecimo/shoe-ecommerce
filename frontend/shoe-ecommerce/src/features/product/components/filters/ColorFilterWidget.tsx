@@ -1,7 +1,7 @@
-import type { Color } from "../../types";
+import type { ApiColor } from "../../types";
 
 interface Props {
-  colors: Color[];
+  colors: ApiColor[];
   selectedIds: number[];
   onToggle: (id: number) => void;
 }
@@ -16,20 +16,23 @@ export default function ColorFilterWidget({
       <h3 className="widget-title">Màu sắc</h3>
       <div className="color-filter-content">
         <div className="color-options">
-          {colors.map((c) => (
-            <div key={c.id} className="form-check color-option">
+          {colors.map((color) => (
+            <div key={color.id} className="form-check color-option">
               <input
                 className="form-check-input"
                 type="checkbox"
-                id={`color-${c.id}`}
-                checked={selectedIds.includes(c.id)}
-                onChange={() => onToggle(c.id)}
+                id={`color-${color.id}`}
+                checked={selectedIds.includes(color.id)}
+                onChange={() => onToggle(color.id)}
               />
-              <label className="form-check-label" htmlFor={`color-${c.id}`}>
+              <label
+                className="form-check-label"
+                htmlFor={`color-${color.id}`}
+              >
                 <span
                   className="color-swatch"
-                  style={{ backgroundColor: c.hexCode }}
-                  title={c.name}
+                  style={{ backgroundColor: color.hexCode ?? "#000000" }}
+                  title={color.name}
                 />
               </label>
             </div>

@@ -22,14 +22,16 @@ export default function ProductFilterSidebar({
       <div className="widgets-container">
         <CategoryTreeWidget
           categories={catalog.categories}
-          activeSlug={filters.categorySlug}
-          onSelect={(slug) => onChange({ categorySlug: slug })}
+          activeId={filters.categoryId}
+          onSelect={(categoryId) => onChange({ categoryId })}
         />
+
         <PriceRangeWidget
           min={filters.minPrice}
           max={filters.maxPrice}
           onApply={(min, max) => onChange({ minPrice: min, maxPrice: max })}
         />
+
         <SizeFilterWidget
           sizes={catalog.sizes}
           selectedIds={filters.sizeIds}
@@ -37,6 +39,7 @@ export default function ProductFilterSidebar({
             onChange({ sizeIds: toggleItem(filters.sizeIds, id) })
           }
         />
+
         <ColorFilterWidget
           colors={catalog.colors}
           selectedIds={filters.colorIds}
@@ -44,11 +47,14 @@ export default function ProductFilterSidebar({
             onChange({ colorIds: toggleItem(filters.colorIds, id) })
           }
         />
+
         <BrandFilterWidget
           brands={catalog.brands}
-          selectedSlugs={filters.brandSlugs}
-          onToggle={(slug) =>
-            onChange({ brandSlugs: toggleItem(filters.brandSlugs, slug) })
+          selectedId={filters.brandId}
+          onToggle={(brandId) =>
+            onChange({
+              brandId: filters.brandId === brandId ? null : brandId,
+            })
           }
         />
 
@@ -59,7 +65,9 @@ export default function ProductFilterSidebar({
               type="checkbox"
               id="in-stock-only"
               checked={filters.inStockOnly}
-              onChange={(e) => onChange({ inStockOnly: e.target.checked })}
+              onChange={(event) =>
+                onChange({ inStockOnly: event.target.checked })
+              }
             />
             <label className="form-check-label" htmlFor="in-stock-only">
               Chỉ hiển thị sản phẩm còn hàng

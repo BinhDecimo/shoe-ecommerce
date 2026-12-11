@@ -31,54 +31,72 @@ function buildTags({
       onRemove: () => onChange({ keyword: "" }),
     });
   }
-  if (filters.categorySlug) {
-    const cat = flattenCategories(catalog.categories).find(
-      (c) => c.slug === filters.categorySlug,
+
+  if (filters.categoryId !== null) {
+    const category = flattenCategories(catalog.categories).find(
+      (item) => item.id === filters.categoryId,
     );
+
     tags.push({
       key: "category",
-      label: cat?.name ?? filters.categorySlug,
-      onRemove: () => onChange({ categorySlug: null }),
+      label: category?.name ?? String(filters.categoryId),
+      onRemove: () => onChange({ categoryId: null }),
     });
   }
-  for (const slug of filters.brandSlugs) {
-    const brand = catalog.brands.find((b) => b.slug === slug);
+
+  if (filters.brandId !== null) {
+    const brand = catalog.brands.find(
+      (item) => item.id === filters.brandId,
+    );
+
     tags.push({
-      key: `brand-${slug}`,
-      label: brand?.name ?? slug,
-      onRemove: () =>
-        onChange({ brandSlugs: filters.brandSlugs.filter((s) => s !== slug) }),
+      key: "brand",
+      label: brand?.name ?? String(filters.brandId),
+      onRemove: () => onChange({ brandId: null }),
     });
   }
+
   for (const id of filters.colorIds) {
-    const color = catalog.colors.find((c) => c.id === id);
+    const color = catalog.colors.find((item) => item.id === id);
+
     tags.push({
       key: `color-${id}`,
       label: `Màu ${color?.name ?? id}`,
       onRemove: () =>
-        onChange({ colorIds: filters.colorIds.filter((x) => x !== id) }),
+        onChange({
+          colorIds: filters.colorIds.filter((value) => value !== id),
+        }),
     });
   }
+
   for (const id of filters.sizeIds) {
-    const size = catalog.sizes.find((s) => s.id === id);
+    const size = catalog.sizes.find((item) => item.id === id);
+
     tags.push({
       key: `size-${id}`,
       label: `Size ${size?.name ?? id}`,
       onRemove: () =>
-        onChange({ sizeIds: filters.sizeIds.filter((x) => x !== id) }),
+        onChange({
+          sizeIds: filters.sizeIds.filter((value) => value !== id),
+        }),
     });
   }
+
   if (
-    filters.minPrice > PRICE_LIMIT.min ||
-    filters.maxPrice < PRICE_LIMIT.max
+    filters.minPrice > PRICE_LIMIT.min
+    || filters.maxPrice < PRICE_LIMIT.max
   ) {
     tags.push({
       key: "price",
       label: `${formatVND(filters.minPrice)} - ${formatVND(filters.maxPrice)}`,
       onRemove: () =>
-        onChange({ minPrice: PRICE_LIMIT.min, maxPrice: PRICE_LIMIT.max }),
+        onChange({
+          minPrice: PRICE_LIMIT.min,
+          maxPrice: PRICE_LIMIT.max,
+        }),
     });
   }
+
   if (filters.inStockOnly) {
     tags.push({
       key: "stock",
@@ -86,6 +104,7 @@ function buildTags({
       onRemove: () => onChange({ inStockOnly: false }),
     });
   }
+
   return tags;
 }
 
@@ -96,7 +115,10 @@ export default function ProductFilterBar({
   onClear,
 }: Props) {
   const [keyword, setKeyword] = useState(filters.keyword);
-  useEffect(() => setKeyword(filters.keyword), [filters.keyword]);
+
+  useEffect(() => {
+    setKeyword(filters.keyword);
+  }, [filters.keyword]);
 
   const tags = buildTags({ filters, catalog, onChange });
 
@@ -108,8 +130,8 @@ export default function ProductFilterBar({
             <div className="col-12 col-md-7 col-lg-8">
               <form
                 className="filter-item search-form"
-                onSubmit={(e) => {
-                  e.preventDefault();
+                onSubmit={(event) => {
+                  event.preventDefault();
                   onChange({ keyword: keyword.trim() });
                 }}
               >
@@ -123,7 +145,7 @@ export default function ProductFilterBar({
                     id="productSearch"
                     placeholder="Tìm kiếm sản phẩm..."
                     value={keyword}
-                    onChange={(e) => setKeyword(e.target.value)}
+                    onChange={(event) => setKeyword(event.target.value)}
                   />
                   <button
                     className="btn search-btn"
@@ -145,13 +167,13 @@ export default function ProductFilterBar({
                   className="form-select"
                   id="sortBy"
                   value={filters.sort}
-                  onChange={(e) =>
-                    onChange({ sort: e.target.value as SortOption })
+                  onChange={(event) =>
+                    onChange({ sort: event.target.value as SortOption })
                   }
                 >
-                  {SORT_OPTIONS.map((o) => (
-                    <option key={o.value} value={o.value}>
-                      {o.label}
+                  {SORT_OPTIONS.map((option) => (
+                    <option key={option.value} value={option.value}>
+                      {option.label}
                     </option>
                   ))}
                 </select>
@@ -165,13 +187,13 @@ export default function ProductFilterBar({
                 <div className="active-filters">
                   <span className="active-filter-label">Đang lọc:</span>
                   <div className="filter-tags">
-                    {tags.map((t) => (
-                      <span key={t.key} className="filter-tag">
-                        {t.label}
+                    {tags.map((tag) => (
+                      <span key={tag.key} className="filter-tag">
+                        {tag.label}
                         <button
                           type="button"
                           className="filter-remove"
-                          onClick={t.onRemove}
+                          onClick={tag.onRemove}
                           aria-label="Bỏ lọc"
                         >
                           <i className="bi bi-x" />

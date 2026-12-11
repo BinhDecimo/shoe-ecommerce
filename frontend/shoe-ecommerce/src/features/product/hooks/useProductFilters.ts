@@ -3,29 +3,42 @@ import { useSearchParams } from "react-router-dom";
 import { PRICE_LIMIT, SORT_OPTIONS } from "../constants";
 import type { ProductFilters, SortOption } from "../types";
 
-const toList = (v: string | null) => (v ? v.split(",").filter(Boolean) : []);
-const toNumber = (v: string | null, fallback: number) => {
-  const n = Number(v);
-  return v !== null && Number.isFinite(n) ? n : fallback;
+const toNumber = (value: string | null, fallback: number) => {
+  const number = Number(value);
+  return value !== null && Number.isFinite(number) ? number : fallback;
 };
-const toNumberList = (v: string | null) =>
-  toList(v).map(Number).filter(Number.isFinite);
+
+const toNullableNumber = (value: string | null): number | null => {
+  if (value === null || value.trim() === "") {
+    return null;
+  }
+
+  const number = Number(value);
+  return Number.isFinite(number) ? number : null;
+};
+
+const toNumberList = (values: string[]) =>
+  values
+    .flatMap((value) => value.split(","))
+    .map(Number)
+    .filter(Number.isFinite);
 
 export function useProductFilters() {
   const [params, setParams] = useSearchParams();
 
   const filters: ProductFilters = useMemo(() => {
     const sort = params.get("sort") as SortOption | null;
+
     return {
       keyword: params.get("keyword") ?? "",
-      categorySlug: params.get("category"),
-      brandSlugs: toList(params.get("brand")),
-      colorIds: toNumberList(params.get("color")),
-      sizeIds: toNumberList(params.get("size")),
+      categoryId: toNullableNumber(params.get("categoryId")),
+      brandId: toNullableNumber(params.get("brandId")),
+      colorIds: toNumberList(params.getAll("colorIds")),
+      sizeIds: toNumberList(params.getAll("sizeIds")),
       minPrice: toNumber(params.get("minPrice"), PRICE_LIMIT.min),
       maxPrice: toNumber(params.get("maxPrice"), PRICE_LIMIT.max),
-      inStockOnly: params.get("inStock") === "1",
-      sort: SORT_OPTIONS.some((o) => o.value === sort)
+      inStockOnly: params.get("inStock") === "true",
+      sort: SORT_OPTIONS.some((option) => option.value === sort)
         ? (sort as SortOption)
         : "newest",
       page: Math.max(1, toNumber(params.get("page"), 1)),
@@ -35,22 +48,54 @@ export function useProductFilters() {
   const updateFilters = useCallback(
     (patch: Partial<ProductFilters>) => {
       const next: ProductFilters = { ...filters, ...patch };
-      if (!("page" in patch)) next.page = 1; // đổi bộ lọc thì về trang 1
 
-      const p = new URLSearchParams();
-      if (next.keyword) p.set("keyword", next.keyword);
-      if (next.categorySlug) p.set("category", next.categorySlug);
-      if (next.brandSlugs.length) p.set("brand", next.brandSlugs.join(","));
-      if (next.colorIds.length) p.set("color", next.colorIds.join(","));
-      if (next.sizeIds.length) p.set("size", next.sizeIds.join(","));
-      if (next.minPrice > PRICE_LIMIT.min)
-        p.set("minPrice", String(next.minPrice));
-      if (next.maxPrice < PRICE_LIMIT.max)
-        p.set("maxPrice", String(next.maxPrice));
-      if (next.inStockOnly) p.set("inStock", "1");
-      if (next.sort !== "newest") p.set("sort", next.sort);
-      if (next.page > 1) p.set("page", String(next.page));
-      setParams(p);
+      if (!("page" in patch)) {
+        next.page = 1;
+      }
+
+      const nextParams = new URLSearchParams();
+
+      if (next.keyword) {
+        nextParams.set("keyword", next.keyword);
+      }
+
+      if (next.categoryId !== null) {
+        nextParams.set("categoryId", String(next.categoryId));
+      }
+
+      if (next.brandId !== null) {
+        nextParams.set("brandId", String(next.brandId));
+      }
+
+      next.colorIds.forEach((id) => {
+        nextParams.append("colorIds", String(id));
+      });
+
+      next.sizeIds.forEach((id) => {
+        nextParams.append("sizeIds", String(id));
+      });
+
+      if (next.minPrice > PRICE_LIMIT.min) {
+        nextParams.set("minPrice", String(next.minPrice));
+      }
+
+      if (next.maxPrice < PRICE_LIMIT.max) {
+        nextParams.set("maxPrice", String(next.maxPrice));
+      }
+
+      if (next.inStockOnly) {
+        nextParams.set("inStock", "true");
+      }
+
+      if (next.sort !== "newest") {
+        nextParams.set("sort", next.sort);
+      }
+
+      if (next.page > 1) {
+        nextParams.set("page", String(next.page));
+      }
+
+      setParams(nextParams);
     },
     [filters, setParams],
   );
