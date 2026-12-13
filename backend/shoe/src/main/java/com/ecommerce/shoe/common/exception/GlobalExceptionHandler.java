@@ -17,6 +17,17 @@ public class GlobalExceptionHandler {
 
     private static final Logger log = LoggerFactory.getLogger(GlobalExceptionHandler.class);
 
+    @ExceptionHandler(ProductNotFoundException.class)
+    public ResponseEntity<ApiResponse<Void>> handleProductNotFound(ProductNotFoundException exception) {
+        ApiError error = new ApiError(
+                "PRODUCT_NOT_FOUND",
+                exception.getMessage(),
+                List.of()
+        );
+        ApiResponse<Void> response = ApiResponse.failure(error);
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
+    }
+
     @ExceptionHandler(MethodArgumentTypeMismatchException.class)
     public ResponseEntity<ApiResponse<Void>> handleMethodArgumentTypeMismatch(MethodArgumentTypeMismatchException exception) {
         ApiError error = new ApiError(

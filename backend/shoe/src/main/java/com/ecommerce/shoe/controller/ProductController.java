@@ -2,14 +2,11 @@ package com.ecommerce.shoe.controller;
 
 import com.ecommerce.shoe.common.response.ApiResponse;
 import com.ecommerce.shoe.dto.request.ProductFilter;
+import com.ecommerce.shoe.dto.response.ProductDetailResponse;
 import com.ecommerce.shoe.dto.response.ProductResponse;
 import com.ecommerce.shoe.service.ProductService;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -31,5 +28,11 @@ public class ProductController {
 
         return ResponseEntity.ok(
                 ApiResponse.fromPage(productService.getProducts(page, size, filter)));
+    }
+
+    @GetMapping("/{productId}")
+    public ResponseEntity<ApiResponse<ProductDetailResponse>> getProductById(@PathVariable int productId) {
+        return ResponseEntity.ok(
+                ApiResponse.success(productService.getProductById(productId)));
     }
 }
