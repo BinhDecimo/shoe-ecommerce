@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
-import PageTitle from "../components/common/PageTitle";
-import SearchForm from "../components/layout/SearchForm";
-import { usePageClass } from "../utils/usePageClass";
+import PageTitle from "../../components/common/PageTitle";
+import SearchForm from "../../components/layout/SearchForm";
+import { usePageClass } from "../../utils/usePageClass";
 
 export default function NotFoundPage() {
   usePageClass("page-404");

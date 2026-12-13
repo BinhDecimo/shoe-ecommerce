@@ -1,5 +1,4 @@
 import { Link, useNavigate } from "react-router-dom";
-import StarRating from "../../../components/common/StarRating";
 import { formatVND } from "../../../utils/format";
 import type { ProductSummary } from "../types";
 
@@ -11,7 +10,7 @@ export default function ProductCard({
   delay?: number;
 }) {
   const navigate = useNavigate();
-  const detailUrl = `/products/${product.slug}`;
+  const detailUrl = `/products/${product.id}`;
 
   return (
     <div className="product-card" data-aos="zoom-in" data-aos-delay={delay}>

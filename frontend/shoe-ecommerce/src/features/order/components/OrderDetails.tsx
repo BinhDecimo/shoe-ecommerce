@@ -50,7 +50,7 @@ export default function OrderDetails({ order }: { order: Order }) {
                   </div>
                   {order.status === "DELIVERED" && (
                     <Link
-                      to={`/products/${item.productSlug}`}
+                      to={`/products/${item.productId}`}
                       className="btn-review"
                     >
                       Viết đánh giá

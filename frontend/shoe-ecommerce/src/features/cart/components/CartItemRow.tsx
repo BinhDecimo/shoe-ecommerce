@@ -32,7 +32,7 @@ export default function CartItemRow({
             </div>
             <div className="product-details">
               <h6 className="product-title">
-                <Link to={`/products/${item.productSlug}`}>
+                <Link to={`/products/${item.productId}`}>
                   {item.productName}
                 </Link>
               </h6>

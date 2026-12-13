@@ -21,7 +21,7 @@ export const mockOrders: Order[] = statuses.map((status, i) => {
     (_, j) => ({
       id: i * 10 + j + 1,
       productName: `Giày chạy bộ Nike Pegasus ${40 + j}`,
-      productSlug: `giay-chay-bo-nike-pegasus-${j + 1}`,
+      productId: j + 1,
       imageUrl: `/assets/img/product/product-${j + 1}.webp`,
       variantSku: `NIKE-PEG-${j + 1}-BLK-42`,
       variantDescription: "Đen / 42",

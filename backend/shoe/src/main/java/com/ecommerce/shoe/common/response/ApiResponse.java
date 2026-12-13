@@ -1,5 +1,6 @@
 package com.ecommerce.shoe.common.response;
 
+import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -12,6 +13,7 @@ import java.util.List;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
+@JsonPropertyOrder({"data", "meta", "error"})
 public class ApiResponse<T> {
 
     private T data;
@@ -33,6 +35,6 @@ public class ApiResponse<T> {
     }
 
     public static <T> ApiResponse<List<T>> fromPage(Page<T> page) {
-        return new ApiResponse<>(page.getContent(), PageMeta.from(page),null);
+        return new ApiResponse<>(page.getContent(), PageMeta.from(page), null);
     }
 }

@@ -1,5 +1,6 @@
 package com.ecommerce.shoe.dto.response;
 
+import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import lombok.*;
 
 import java.math.BigDecimal;
@@ -9,6 +10,7 @@ import java.util.List;
 @Getter
 @Setter
 @NoArgsConstructor
+@JsonPropertyOrder({"id", "name", "description", "basePrice", "available", "brand", "category", "images", "variants"})
 public class ProductDetailResponse {
     private int id;
     private String name;

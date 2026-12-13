@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { chatService } from "./chatService";
 import type { ChatMessage, Conversation, ConnectionState } from "./types";
 

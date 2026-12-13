@@ -3,17 +3,20 @@ export interface Brand {
   name: string;
   slug: string;
 }
+
 export interface Category {
   id: number;
   name: string;
   slug: string;
   children?: Category[];
 }
+
 export interface Color {
   id: number;
   name: string;
   hexCode: string;
 }
+
 export interface Size {
   id: number;
   name: string;
@@ -51,6 +54,36 @@ export interface ProductResponse {
   brandName: string | null;
   primaryImageUrl: string | null;
   available: boolean;
+}
+
+export interface ApiProductImage {
+  id: number;
+  imageUrl: string;
+  primaryImage: boolean;
+  displayOrder: number;
+}
+
+export interface ApiProductVariantDetail {
+  id: number;
+  sku: string;
+  price: number;
+  size: ApiSize;
+  color: ApiColor | null;
+  availableQuantity: number;
+  available: boolean;
+}
+
+/** Response returned by GET /api/products/{productId}. */
+export interface ApiProductDetailResponse {
+  id: number;
+  name: string;
+  description: string | null;
+  basePrice: number;
+  available: boolean;
+  brand: ApiBrand | null;
+  category: ApiCategory | null;
+  images: ApiProductImage[];
+  variants: ApiProductVariantDetail[];
 }
 
 export interface PageMeta {
@@ -100,14 +133,22 @@ export interface ApiColor {
 export interface ProductVariant {
   id: number;
   sizeId: number;
-  colorId: number;
+  colorId: number | null;
   sku: string;
   price: number; // = price_override ?? base_price (backend tính)
   availableQuantity: number; // = quantity_on_hand - quantity_reserved
 }
 
-export interface ProductDetail extends ProductSummary {
+export interface ProductDetail {
+  id: number;
+  name: string;
   description: string;
+  brandName: string;
+  categoryName: string;
+  basePrice: number;
+  primaryImage: string;
+  ratingAverage: number;
+  ratingCount: number;
   images: string[];
   colors: Color[];
   sizes: Size[];

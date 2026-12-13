@@ -80,7 +80,7 @@ export default function HeroSection() {
               {minis.map((p, i) => (
                 <Link
                   key={p.id}
-                  to={`/products/${p.slug}`}
+                  to={`/products/${p.id}`}
                   className="product-mini"
                   data-aos="zoom-in"
                   data-aos-delay={400 + i * 100}

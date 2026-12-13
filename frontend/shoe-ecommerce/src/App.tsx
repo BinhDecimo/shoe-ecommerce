@@ -34,7 +34,7 @@ export default function App() {
       <Route element={<MainLayout />}>
         <Route index element={<HomePage />} />
         <Route path="products" element={<ProductListPage />} />
-        <Route path="products/:slug" element={<ProductDetailPage />} />
+        <Route path="products/:id" element={<ProductDetailPage />} />
         <Route path="login" element={<LoginPage />} />
 
         

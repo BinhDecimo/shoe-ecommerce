@@ -1,15 +1,15 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import PageTitle from "../components/common/PageTitle";
-import { registerRequest, startGoogleLogin } from "../features/auth/authApi";
-import FloatingInput from "../features/auth/components/FloatingInput";
-import { AuthError } from "../features/auth/errors";
+import PageTitle from "../../components/common/PageTitle";
+import { registerRequest, startGoogleLogin } from "../../features/auth/authApi";
+import FloatingInput from "../../features/auth/components/FloatingInput";
+import { AuthError } from "../../features/auth/errors";
 import {
   hasErrors,
   validateEmail,
   validateNewPassword,
-} from "../features/auth/validation";
-import { usePageClass } from "../utils/usePageClass";
+} from "../../features/auth/validation";
+import { usePageClass } from "../../utils/usePageClass";
 
 type FormValues = {
   fullName: string;

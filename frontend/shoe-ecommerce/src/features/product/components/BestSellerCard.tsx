@@ -9,7 +9,7 @@ export default function BestSellerCard({
   product: ProductSummary;
 }) {
   const navigate = useNavigate();
-  const detailUrl = `/products/${product.slug}`;
+  const detailUrl = `/products/${product.id}`;
 
   return (
     <div className="product-item">

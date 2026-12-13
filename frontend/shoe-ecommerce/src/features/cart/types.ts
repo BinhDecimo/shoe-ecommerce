@@ -2,7 +2,7 @@ export interface CartItem {
   id: number;
   variantId: number;
   productName: string;
-  productSlug: string;
+  productId: number;
   imageUrl: string;
   colorName: string;
   sizeName: string;

@@ -1,5 +1,6 @@
 package com.ecommerce.shoe.common.response;
 
+import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -10,6 +11,7 @@ import org.springframework.data.domain.Page;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
+@JsonPropertyOrder({"page", "size", "totalElements", "totalPages"})
 public class PageMeta {
 
     private int page;

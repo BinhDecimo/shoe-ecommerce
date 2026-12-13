@@ -157,7 +157,7 @@ Per `SRS v0.3` (`BR-002`), the system enforces a strict **two-role** model (`CUS
 | **Address** | `PATCH` | `/api/users/me/addresses/{addressId}/default` | `CUSTOMER` | UC-007 / FR-006 | 
 | **Address** | `DELETE` | `/api/users/me/addresses/{addressId}` | `CUSTOMER` | UC-007 / FR-006 | 
 | **Catalog** | `GET` | `/api/products` | `PUBLIC` | UC-008..010 / FR-008..013 | 
-| **Catalog** | `GET` | `/api/products/{slug}` | `PUBLIC` | UC-011 / FR-009 | 
+| **Catalog** | `GET` | `/api/products/{productId}` | `PUBLIC` | UC-011 / FR-009 | 
 | **Catalog** | `GET` | `/api/categories` | `PUBLIC` | UC-008 / FR-008 | 
 | **Catalog** | `GET` | `/api/brands` | `PUBLIC` | UC-008 / FR-008 | 
 | **Catalog** | `GET` | `/api/sizes` | `PUBLIC` | UC-010 / FR-011 | 

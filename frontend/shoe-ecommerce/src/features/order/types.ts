@@ -18,7 +18,7 @@ export type PaymentStatus =
 export interface OrderItem {
   id: number;
   productName: string; // snapshot
-  productSlug: string; // join từ products để link tới trang sản phẩm
+  productId: number; // dùng để link tới trang sản phẩm
   imageUrl: string; // join từ product_images (order_items không lưu ảnh)
   variantSku: string; // snapshot
   variantDescription: string; // snapshot, ví dụ "Đen / 42"

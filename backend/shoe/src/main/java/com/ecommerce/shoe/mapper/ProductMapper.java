@@ -25,6 +25,7 @@ public interface ProductMapper {
     ProductResponse toResponse(Product product);
 
     @Mapping(target = "available", source = "variants")
+    @Mapping(target = "category.parentId", source = "category.parent.id")
     ProductDetailResponse toDetailResponse(Product product);
 
     ProductImageResponse toImageResponse(ProductImage image);

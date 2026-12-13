@@ -2,10 +2,14 @@ import nike1Image from "../../assets/images/nike_1.jpg";
 import apiClient from "../../shared/apis/apiClient";
 import { PRICE_LIMIT } from "./constants";
 import type {
+  ApiProductDetailResponse,
   ApiResponse,
+  Color,
+  ProductDetail,
   ProductFilters,
   ProductResponse,
   ProductSummary,
+  Size,
 } from "./types";
 
 const FALLBACK_PRODUCT_IMAGE = nike1Image;
@@ -27,6 +31,64 @@ function toProductSummary(product: ProductResponse): ProductSummary {
     ratingAverage: 0,
     ratingCount: 0,
     available: product.available,
+  };
+}
+
+function toProductDetail(product: ApiProductDetailResponse): ProductDetail {
+  const orderedImages = [...product.images].sort(
+    (first, second) => first.displayOrder - second.displayOrder,
+  );
+
+  const colors = new Map<number, Color>();
+  const sizes = new Map<number, Size>();
+
+  const variants = product.variants.map((variant) => {
+    sizes.set(variant.size.id, {
+      id: variant.size.id,
+      name: variant.size.name,
+      displayOrder: variant.size.displayOrder,
+    });
+
+    if (variant.color) {
+      colors.set(variant.color.id, {
+        id: variant.color.id,
+        name: variant.color.name,
+        hexCode: variant.color.hexCode ?? "#000000",
+      });
+    }
+
+    return {
+      id: variant.id,
+      sizeId: variant.size.id,
+      colorId: variant.color?.id ?? null,
+      sku: variant.sku,
+      price: variant.price,
+      availableQuantity: variant.availableQuantity,
+    };
+  });
+
+  const images = orderedImages.map((image) => image.imageUrl);
+  const primaryImage =
+    orderedImages.find((image) => image.primaryImage)?.imageUrl ??
+    images[0] ??
+    FALLBACK_PRODUCT_IMAGE;
+
+  return {
+    id: product.id,
+    name: product.name,
+    description: product.description ?? "",
+    brandName: product.brand?.name ?? "Không rõ thương hiệu",
+    categoryName: product.category?.name ?? "Không rõ danh mục",
+    basePrice: product.basePrice,
+    primaryImage,
+    ratingAverage: 0,
+    ratingCount: 0,
+    images: images.length > 0 ? images : [FALLBACK_PRODUCT_IMAGE],
+    colors: [...colors.values()],
+    sizes: [...sizes.values()].sort(
+      (first, second) => first.displayOrder - second.displayOrder,
+    ),
+    variants,
   };
 }
 
@@ -99,4 +161,12 @@ export async function getProducts(
     products: response.data.data.map(toProductSummary),
     meta: response.data.meta,
   };
+}
+
+export async function getProductById(productId: number): Promise<ProductDetail> {
+  const response = await apiClient.get<ApiResponse<ApiProductDetailResponse>>(
+    `/api/products/${productId}`,
+  );
+
+  return toProductDetail(response.data.data);
 }

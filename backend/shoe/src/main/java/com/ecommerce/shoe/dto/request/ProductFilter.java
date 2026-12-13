@@ -1,5 +1,6 @@
 package com.ecommerce.shoe.dto.request;
 
+import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import lombok.*;
 
 import java.math.BigDecimal;
@@ -9,6 +10,7 @@ import java.util.List;
 @Getter
 @Setter
 @NoArgsConstructor
+@JsonPropertyOrder({"keyword", "categoryId", "brandId", "minPrice", "maxPrice", "sizeIds", "colorIds", "inStock", "sort"})
 public class ProductFilter {
     private String keyword;
     private Integer categoryId;
