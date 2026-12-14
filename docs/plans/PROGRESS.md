@@ -4,10 +4,10 @@
 
 ## Current status
 
-- **Last updated:** 2026-12-13
+- **Last updated:** 2026-12-14
 - **Active phase:** Implement -> Verify
 - **Active feature:** Product detail API and frontend product detail integration
-- **Status:** Product detail now uses numeric IDs, the API specification matches `/api/products/{productId}`, response ordering is explicit across API DTOs, the frontend detail page loads the real product API, and the frontend production build now passes. Reviews and rating data remain mock until the separate Reviews API is implemented.
+- **Status:** Product detail now uses numeric IDs, the API specification matches `/api/products/{productId}`, response ordering is explicit across API DTOs, the frontend detail page loads the real product API, and the frontend production build now passes. Phase 1 testing is scoped to `ProductServiceTest`; the test was created but has not been executed yet. Reviews and rating data remain mock until the separate Reviews API is implemented.
 
 ## Completed
 
@@ -30,6 +30,7 @@
 - Frontend `npm run build` was run after the full catalog/ProductListPage integration; it remained blocked by existing TypeScript errors in `useChat.ts`, `ProductCard.tsx`, `NotFoundPage.tsx`, and `RegisterPage.tsx`. No TypeScript errors were reported for the changed catalog, filter, navigation, or ProductListPage files.
 - Focused Oxlint completed for the changed catalog/filter files with one existing-style `react(set-state-in-effect)` warning in `ProductFilterBar.tsx` and no errors.
 - No frontend automated test script exists yet; frontend `npm run build` is now passing. Backend compile is passing, but no database-backed end-to-end test has been run.
+- `ProductServiceTest` was added as the focused phase 1 test; it has not been run in this session because the developer will execute it from IntelliJ.
 - Existing working-tree changes must be preserved.
 - `.claude/settings.json` was not created; the protected-file hook is not active.
 
@@ -46,7 +47,7 @@
 
 ## Next smallest step
 
-Use the workflow in the new Claude Code guide for the first real feature. If application verification is needed, run the narrow frontend lint/build and backend test checks from their own directories. Do not enable the hook unless a future session explicitly decides to configure `.claude/settings.json`.
+Run `ProductServiceTest` from IntelliJ. If it passes, phase 1 backend testing is complete for the current scope. If IntelliJ reports a compilation or Mockito error, fix that focused test before moving to the next feature. Do not enable the hook unless a future session explicitly decides to configure `.claude/settings.json`.
 
 ## Relevant plans
 
